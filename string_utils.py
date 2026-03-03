@@ -1,3 +1,5 @@
+import re
+
 def reverse_string(s: str) -> str:
     """
     Reverses the given string.
@@ -29,3 +31,16 @@ def evaluate_expression(expression: str) -> str:
     Evaluates a mathematical expression from a string and returns the string result.
     """
     return str(eval(expression))
+
+
+def to_camel_case(s: str) -> str:
+    """
+    Converts a space-separated or snake_case string into camelCase format.
+    """
+    clean_s = re.sub(r'[^a-zA-Z0-9 _]', '', s)
+    words = clean_s.replace("_", " ").split()
+    
+    if not words:
+        return ""
+        
+    return words[0] + "".join(word.capitalize() for word in words[1:])
